@@ -268,19 +268,22 @@
   (etypecase value
     (3dm.d::vec2 value)
     (3dm.f::vec2 (coerce-to-double-float value))
-    (3dm.rat::vec2 (coerce-to-double-float value))))
+    (3dm.rat::vec2 (coerce-to-double-float value))
+    (3dm.fix::vec2 (coerce-to-double-float value))))
 
 (defun assure-double-vec3 (value)
   (etypecase value
     (3dm.d::vec3 value)
     (3dm.f::vec3 (coerce-to-double-float value))
-    (3dm.rat::vec3 (coerce-to-double-float value))))
+    (3dm.rat::vec3 (coerce-to-double-float value))
+    (3dm.fix::vec3 (coerce-to-double-float value))))
 
 (defun assure-double-vec4 (value)
   (etypecase value
     (3dm.d::vec4 value)
     (3dm.f::vec4 (coerce-to-double-float value))
-    (3dm.rat::vec4 (coerce-to-double-float value))))
+    (3dm.rat::vec4 (coerce-to-double-float value))
+    (3dm.fix::vec4 (coerce-to-double-float value))))
 
 (defclass 2d-line ()
   ()

@@ -28,7 +28,7 @@
 
 (in-package :rgn-geo)
 
-(defmethod this::set-value-2 ((self oc2::n-collection_array-1<double>)
+(defmethod this::set-value-2 ((self oc::n-collection_array-1<double>)
 			      (index integer) (value double-float)
 			      &rest args)
   (declare (ignore args))
@@ -38,7 +38,7 @@
       (setf (p ptr) p)
       (this::set-value-2 self index ptr))))
 
-(defmethod this::set-value-2 ((self oc2::n-collection_array-1<int>)
+(defmethod this::set-value-2 ((self oc::n-collection_array-1<int>)
 			      (index integer) (value integer)
 			      &rest args)
   (declare (ignore args))
@@ -56,9 +56,9 @@
 
 (defun %topods-children (topods-shape)
   (when (? topods-shape)
-    (let ((iterator (make-instance 'oc2::Topo-DS_Iterator :S topods-shape :cum-ori t :cum-loc t)))
+    (let ((iterator (make-instance 'oc::Topo-DS_Iterator :S topods-shape :cum-ori t :cum-loc t)))
       (loop while (this::more-0 iterator)
-            collect (let ((shape (make-instance 'oc2::topo-ds_shape)))
+            collect (let ((shape (make-instance 'oc::topo-ds_shape)))
 		      (c++::= shape (this::value-0 iterator))
 		      (prog1 (canonicalize-shape shape)
 			(this::next-0 iterator)))))))
@@ -67,11 +67,11 @@
   (setf (slot-value topods-shape 'shape-children)
 	(%topods-children topods-shape)))
 
-(c++::defclass topods-compsolid (oc2::topo-ds_comp-solid)
+(c++::defclass topods-compsolid (oc::topo-ds_comp-solid)
   ((adhoc-scene-graph::object-id :initform nil)
    (shape-children :initform nil)))
 
-(c++::defclass topods-compound (oc2::topo-ds_compound)
+(c++::defclass topods-compound (oc::topo-ds_compound)
   ((adhoc-scene-graph::object-id :initform nil)
    (shape-children :initform nil)
    (mesh :initform nil)
@@ -80,7 +80,7 @@
    (material :initform krma::*default-material*)
    (show-edges?)))
 
-(c++::defclass topods-solid (oc2::topo-ds_solid)
+(c++::defclass topods-solid (oc::topo-ds_solid)
   ((adhoc-scene-graph::object-id :initform nil)
    (shape-children :initform nil)
    (mesh :initform nil)
@@ -89,26 +89,26 @@
    (material :initform krma::*default-material*)
    (show-edges?)))
 
-(c++::defclass topods-shell (oc2::topo-ds_shell)
+(c++::defclass topods-shell (oc::topo-ds_shell)
   ((adhoc-scene-graph::object-id :initform nil)
    (shape-children :initform nil)))
 
-(c++::defclass topods-face (oc2::topo-ds_face)
+(c++::defclass topods-face (oc::topo-ds_face)
   ((adhoc-scene-graph::object-id :initform nil)
    (shape-children :initform nil)
    (rgn-geo::triangulation :initform nil)
    (climish::primitive-handles :initform nil)))
 
-(c++::defclass topods-wire (oc2::topo-ds_wire)
+(c++::defclass topods-wire (oc::topo-ds_wire)
   ((adhoc-scene-graph::object-id :initform nil)
    (shape-children :initform nil)))
 
-(c++::defclass topods-edge (oc2::topo-ds_edge)
+(c++::defclass topods-edge (oc::topo-ds_edge)
   ((adhoc-scene-graph::object-id :initform nil)
    (shape-children :initform nil)
    (climish::primitive-handles :initform nil)))
 
-(c++::defclass topods-vertex (oc2::topo-ds_vertex)
+(c++::defclass topods-vertex (oc::topo-ds_vertex)
   ((adhoc-scene-graph::object-id :initform nil)))
 
 
@@ -117,7 +117,7 @@
 (defparameter *shape-map-hasher* nil)
 
 (defun shape-map-hasher ()
-  (or *shape-map-hasher* (setq *shape-map-hasher* (make-instance 'oc2::top-tools_shape-map-hasher))))
+  (or *shape-map-hasher* (setq *shape-map-hasher* (make-instance 'oc::top-tools_shape-map-hasher))))
 
 (defun topods-shape-hash-code (topods-shape)
   (let ((smh (shape-map-hasher)))
@@ -131,15 +131,15 @@
 	  instance
 	  (let* ((shape-class
 		   (case (c++-abi::v (this::shape-type-0 shape))
-		     (#.(c++-abi::v oc2::+Top-Abs_COMPOUND+) (load-time-value (find-class 'topods-compound)))
-		     (#.(c++-abi::v oc2::+Top-Abs_COMPSOLID+) (load-time-value (find-class 'topods-compsolid)))
-		     (#.(c++-abi::v oc2::+Top-Abs_SOLID+) (load-time-value (find-class 'topods-solid)))
-		     (#.(c++-abi::v oc2::+Top-Abs_SHELL+) (load-time-value (find-class 'topods-shell)))
-		     (#.(c++-abi::v oc2::+Top-Abs_FACE+) (load-time-value (find-class 'topods-face)))
-		     (#.(c++-abi::v oc2::+Top-Abs_WIRE+) (load-time-value (find-class 'topods-wire)))
-		     (#.(c++-abi::v oc2::+Top-Abs_EDGE+) (load-time-value (find-class 'topods-edge)))
-		     (#.(c++-abi::v oc2::+Top-Abs_VERTEX+) (load-time-value (find-class 'topods-vertex)))
-		     (#.(c++-abi::v oc2::+Top-Abs_SHAPE+) (load-time-value (find-class 'oc2::topo-ds_shape)))))
+		     (#.(c++-abi::v oc::+Top-Abs_COMPOUND+) (load-time-value (find-class 'topods-compound)))
+		     (#.(c++-abi::v oc::+Top-Abs_COMPSOLID+) (load-time-value (find-class 'topods-compsolid)))
+		     (#.(c++-abi::v oc::+Top-Abs_SOLID+) (load-time-value (find-class 'topods-solid)))
+		     (#.(c++-abi::v oc::+Top-Abs_SHELL+) (load-time-value (find-class 'topods-shell)))
+		     (#.(c++-abi::v oc::+Top-Abs_FACE+) (load-time-value (find-class 'topods-face)))
+		     (#.(c++-abi::v oc::+Top-Abs_WIRE+) (load-time-value (find-class 'topods-wire)))
+		     (#.(c++-abi::v oc::+Top-Abs_EDGE+) (load-time-value (find-class 'topods-edge)))
+		     (#.(c++-abi::v oc::+Top-Abs_VERTEX+) (load-time-value (find-class 'topods-vertex)))
+		     (#.(c++-abi::v oc::+Top-Abs_SHAPE+) (load-time-value (find-class 'oc::topo-ds_shape)))))
 		 (shape (when shape-class (change-class shape shape-class))))
 	    (when shape-class
 	      (setf (gethash hash-code *topods-shapes-table*) shape)
@@ -245,9 +245,9 @@
 (defmethod to-opencascade ((self 2d-line-mixin))
   (let* ((start (the start))
 	 (end   (the end))
-	 (tail  (make-instance 'oc2::gp_pnt :the-xp (vx start) :the-yp (vy start) :the-zp 0.0d0))
-	 (head  (make-instance 'oc2::gp_pnt :the-xp (vx end)   :the-yp (vy end)   :the-zp 0.0d0)))
-    (this::value-0 (make-instance 'oc2::gc_make-segment
+	 (tail  (make-instance 'oc::gp_pnt :the-xp (vx start) :the-yp (vy start) :the-zp 0.0d0))
+	 (head  (make-instance 'oc::gp_pnt :the-xp (vx end)   :the-yp (vy end)   :the-zp 0.0d0)))
+    (this::value-0 (make-instance 'oc::gc_make-segment
 			      :the-P1 tail
 			      :the-P2 head))))
 
@@ -461,9 +461,9 @@
 (defmethod to-opencascade ((self 3d-line-mixin))
   (let* ((start (the start))
 	 (end   (the end))
-	 (tail  (make-instance 'oc2::gp_pnt :the-xp (vx start) :the-yp (vy start) :the-zp (vz start)))
-	 (head  (make-instance 'oc2::gp_pnt :the-xp (vx end)   :the-yp (vy end)   :the-zp (vz end))))
-    (this::value-0 (make-instance 'oc2::gc_make-segment
+	 (tail  (make-instance 'oc::gp_pnt :the-xp (vx start) :the-yp (vy start) :the-zp (vz start)))
+	 (head  (make-instance 'oc::gp_pnt :the-xp (vx end)   :the-yp (vy end)   :the-zp (vz end))))
+    (this::value-0 (make-instance 'oc::gc_make-segment
 			      :the-P1 tail
 			      :the-P2 head))))
 
@@ -931,10 +931,10 @@
   (let* ((start (the start))
 	 (mid   (the mid))
 	 (end   (the end))
-	 (p1 (make-instance 'oc2::gp_pnt :the-xp (vx start) :the-yp (vy start) :the-zp 0.0d0))
-	 (p2 (make-instance 'oc2::gp_pnt :the-xp (vx mid)   :the-yp (vy mid)   :the-zp 0.0d0))
-	 (p3 (make-instance 'oc2::gp_pnt :the-xp (vx end)   :the-yp (vy end)   :the-zp 0.0d0)))
-    (this::value-0 (make-instance 'oc2::gc_make-arc-of-circle
+	 (p1 (make-instance 'oc::gp_pnt :the-xp (vx start) :the-yp (vy start) :the-zp 0.0d0))
+	 (p2 (make-instance 'oc::gp_pnt :the-xp (vx mid)   :the-yp (vy mid)   :the-zp 0.0d0))
+	 (p3 (make-instance 'oc::gp_pnt :the-xp (vx end)   :the-yp (vy end)   :the-zp 0.0d0)))
+    (this::value-0 (make-instance 'oc::gc_make-arc-of-circle
 			      :the-P1 p1
 			      :the-P2 p2
 			      :the-P3 p3))))    
@@ -1391,17 +1391,17 @@
 (defmethod to-opencascade ((self b-spline-space-curve-mixin))
   (let* ((hcpoints (the homogeneous-control-points))
 	 (number-of-poles (length hcpoints))
-	 (poles (let ((array (make-instance 'oc2::n-collection_array-1<gp_pnt>  
+	 (poles (let ((array (make-instance 'oc::n-collection_array-1<gp_pnt>  
 					    :the-Lower 1 :the-Upper number-of-poles)))
 		  (loop for i from 1 to number-of-poles
 			for j from 0
-			do (let ((gp-pnt (make-instance 'oc2::gp_pnt
+			do (let ((gp-pnt (make-instance 'oc::gp_pnt
 							:the-xp (vx (aref hcpoints j))
 							:the-yp (vy (aref hcpoints j))
 							:the-zp (vz (aref hcpoints j)))))
 			     (this::set-value-2 array i gp-pnt))
 			finally (return array))))
-	 (weights (let ((array (make-instance 'oc2::n-collection_array-1<double>
+	 (weights (let ((array (make-instance 'oc::n-collection_array-1<double>
 					      :the-Lower 1 :the-Upper number-of-poles)))
 		    (loop for i from 1 to number-of-poles
 			  for j from 0
@@ -1426,17 +1426,17 @@
 	      do (setq last-knot knot)
 	      finally (push multiplicity multiplicities)
 		      (return (values (nreverse knots) (nreverse multiplicities))))
-      (let ((knots (let ((array (make-instance 'oc2::n-collection_array-1<double>
+      (let ((knots (let ((array (make-instance 'oc::n-collection_array-1<double>
 					       :the-Lower 1 :the-Upper (length %knots))))
 		     (loop for i from 1 for knot in %knots
 			   do (this::set-value-2 array i knot)
 			   finally (return array))))
-	    (multiplicities (let ((array (make-instance 'oc2::n-collection_array-1<int>
+	    (multiplicities (let ((array (make-instance 'oc::n-collection_array-1<int>
 							:the-Lower 1 :the-Upper (length %multiplicities))))
 			      (loop for i from 1 for m in %multiplicities
 				    do (this::set-value-2 array i m)
 				    finally (return array)))))
-	(make-instance 'oc2::geom_b-spline-curve
+	(make-instance 'oc::geom_b-spline-curve
 		       :Poles poles
 		       :Weights weights
 		       :Knots knots
@@ -1591,17 +1591,17 @@
 (defmethod to-opencascade ((self b-spline-plane-curve-mixin))
   (let* ((hcpoints (the homogeneous-control-points))
 	 (number-of-poles (length hcpoints))
-	 (poles (let ((array (make-instance 'oc2::n-collection_array-1<gp_pnt>
+	 (poles (let ((array (make-instance 'oc::n-collection_array-1<gp_pnt>
 					    :the-Lower 1 :the-Upper number-of-poles)))
 		  (loop for i from 1 to number-of-poles
 			for j from 0
-			do (let* ((gp-pnt (make-instance 'oc2::gp_pnt
+			do (let* ((gp-pnt (make-instance 'oc::gp_pnt
 							 :the-xp (vx (aref hcpoints j))
 							 :the-yp (vy (aref hcpoints j))
 							 :the-zp 0.0d0)))
 			     (this::set-value-2 array i gp-pnt))
 			finally (return array))))
-	 (weights (let ((array (make-instance 'oc2::n-collection_array-1<double>
+	 (weights (let ((array (make-instance 'oc::n-collection_array-1<double>
 					      :the-Lower 1 :the-Upper number-of-poles)))
 		    (loop for i from 1 to number-of-poles
 			  for j from 0
@@ -1626,17 +1626,17 @@
 	      do (setq last-knot knot)
 	      finally (push multiplicity multiplicities)
 		      (return (values (nreverse knots) (nreverse multiplicities))))
-      (let ((knots (let ((array (make-instance 'oc2::n-collection_array-1<double>
+      (let ((knots (let ((array (make-instance 'oc::n-collection_array-1<double>
 					       :the-Lower 1 :the-Upper (length %knots))))
 		     (loop for i from 1 for knot in %knots
 			   do (this::set-value-2 array i knot)
 			   finally (return array))))
-	    (multiplicities (let ((array (make-instance 'oc2::n-collection_array-1<int>
+	    (multiplicities (let ((array (make-instance 'oc::n-collection_array-1<int>
 							:the-Lower 1 :the-Upper (length %multiplicities))))
 			      (loop for i from 1 for m in %multiplicities
 				    do (this::set-value-2 array i m)
 				    finally (return array)))))
-	(make-instance 'oc2::geom_b-spline-curve
+	(make-instance 'oc::geom_b-spline-curve
 		       :Poles poles
 		       :Weights weights
 		       :Knots knots
@@ -1955,7 +1955,7 @@
 			  (let ((cmd (krma::make-standard-draw-indexed-cmd
 				      draw-list
 				      first-index elem-count vtx-offset
-				      group nil nil krma::*white-texture* nil nil nil)))
+				      handle group nil nil krma::*white-texture* nil nil nil)))
 			    (vector-push-extend cmd (krma::draw-list-cmd-vector draw-list))
 			    cmd)))))))))))
   (values))
@@ -2237,40 +2237,40 @@
    (show-edges? t))
 
   :attributes
-  ((oc-gprops (let ((GProps (make-instance 'oc2::g-prop_g-props)))
+  ((oc-gprops (let ((GProps (make-instance 'oc::g-prop_g-props)))
 		(b-rep-g-prop::volume-properties-5 (the body) GProps nil nil nil)
 		GProps))
    (centroid :uncached (let ((gp-pnt (this::centre-of-mass-0 (the oc-gprops))))
 			 (vec3 (this::x-0 gp-pnt) (this::y-0 gp-pnt) (this::z-0 gp-pnt))))
    (mass :uncached (this::mass-0 (the oc-gprops)))))
 
-(defmethod centroidish ((thing oc2::topo-ds_face))
-  (let ((gprops (make-instance 'oc2::g-prop_g-props))
+(defmethod centroidish ((thing oc::topo-ds_face))
+  (let ((gprops (make-instance 'oc::g-prop_g-props))
 	(eps 1.0d-3))
     (b-rep-g-prop::surface-properties-4 thing gprops eps t)
     (let ((gp-pnt (this::centre-of-mass-0 gprops)))
       (vec3 (this::x-0 gp-pnt) (this::y-0 gp-pnt) (this::z-0 gp-pnt)))))
 
-(defmethod area ((thing oc2::topo-ds_face))
-  (let ((gprops (make-instance 'oc2::g-prop_g-props))
+(defmethod area ((thing oc::topo-ds_face))
+  (let ((gprops (make-instance 'oc::g-prop_g-props))
 	(eps 1.0d-3))
     (b-rep-g-prop::surface-properties-4 thing gprops eps t)
     (this::mass-0 gprops)))
 
-(defmethod centroidish ((thing oc2::topo-ds_compound))
-  (let ((gprops (make-instance 'oc2::g-prop_g-props)))
+(defmethod centroidish ((thing oc::topo-ds_compound))
+  (let ((gprops (make-instance 'oc::g-prop_g-props)))
     (b-rep-g-prop::volume-properties-5 thing GProps nil nil nil)
     (let ((gp-pnt (this::centre-of-mass-0 gprops)))
       (vec3 (this::x-0 gp-pnt) (this::y-0 gp-pnt) (this::z-0 gp-pnt)))))
 
-(defmethod centroidish ((thing oc2::topo-ds_solid))
-  (let ((gprops (make-instance 'oc2::g-prop_g-props)))
+(defmethod centroidish ((thing oc::topo-ds_solid))
+  (let ((gprops (make-instance 'oc::g-prop_g-props)))
     (b-rep-g-prop::volume-properties-5 thing GProps nil nil nil)
     (let ((gp-pnt (this::centre-of-mass-0 gprops)))
       (vec3 (this::x-0 gp-pnt) (this::y-0 gp-pnt) (this::z-0 gp-pnt)))))
 
-(defmethod centroidish ((thing oc2::topo-ds_shell))
-  (let ((gprops (make-instance 'oc2::g-prop_g-props)))
+(defmethod centroidish ((thing oc::topo-ds_shell))
+  (let ((gprops (make-instance 'oc::g-prop_g-props)))
     (b-rep-g-prop::volume-properties-5 thing GProps nil nil nil)
     (let ((gp-pnt (this::centre-of-mass-0 gprops)))
       (vec3 (this::x-0 gp-pnt) (this::y-0 gp-pnt) (this::z-0 gp-pnt)))))
@@ -2331,7 +2331,7 @@
 
 (defmethod rm-erase-solid ((self solid-mixin)
 			   (scene krma:krma-essential-scene-mixin)
-			   (shape oc2::topo-ds_shell))
+			   (shape oc::topo-ds_shell))
   (mapcar #'(lambda (shape)
 	      (rm-erase-solid self scene shape))
 	  (slot-value shape 'shape-children))
@@ -2351,32 +2351,32 @@
   (rm-retransform-solid self (the krma:scene) (the shape)))
 
 (defmethod rm-retransform-solid ((self solid-mixin) (scene krma:krma-essential-scene-mixin)
-				 (shape oc2::topo-ds_compound))
+				 (shape oc::topo-ds_compound))
   ;; transform solid here
   )
 
 (defmethod rm-retransform-solid ((self solid-mixin) (scene krma:krma-essential-scene-mixin)
-				 (shape oc2::topo-ds_solid))
+				 (shape oc::topo-ds_solid))
   ;; transform solid here
   )
 
 (defmethod rm-retransform-solid ((self solid-mixin) (scene krma:krma-essential-scene-mixin)
-				 (shape oc2::topo-ds_shell))
+				 (shape oc::topo-ds_shell))
   ;; transform solid here
   )
 
 (defmethod rm-retransform-solid ((self solid-mixin) (scene krma:krma-essential-scene-mixin)
-				 (shape oc2::topo-ds_face))
+				 (shape oc::topo-ds_face))
   ;; transform solid here
   )
 
 (defmethod rm-retransform-solid ((self solid-mixin) (scene krma:krma-essential-scene-mixin)
-				 (shape oc2::topo-ds_edge))
+				 (shape oc::topo-ds_edge))
   ;; transform solid here
   )
 
 (defmethod rm-retransform-solid ((self solid-mixin) (scene krma:krma-essential-scene-mixin)
-				 (shape oc2::topo-ds_vertex))
+				 (shape oc::topo-ds_vertex))
   ;; transform solid here
   )
 
@@ -2393,7 +2393,7 @@
 			    (color #xffffff)
 			    (material krma::*default-material*)
 			    (show-edges? t)
-			    (mesh (make-instance 'oc2::B-Rep-Mesh_Incremental-Mesh
+			    (mesh (make-instance 'oc::B-Rep-Mesh_Incremental-Mesh
 						 :the-Shape shape
 						 :the-Lin-Deflection 2.0d-2
 						 :the-Ang-Deflection 1.0d-1
@@ -2418,7 +2418,7 @@
 			    (color #xffffff)
 			    (material krma::*default-material*)
 			    (show-edges? t)
-			    (mesh (make-instance 'oc2::B-Rep-Mesh_Incremental-Mesh
+			    (mesh (make-instance 'oc::B-Rep-Mesh_Incremental-Mesh
 						 :the-Shape shape
 						 :the-Lin-Deflection 2.0d-2
 						 :the-Ang-Deflection 1.0d-1
@@ -2442,7 +2442,7 @@
 			    (color #xffffff)
 			    (material krma::*default-material*)
 			    (show-edges? t)
-			    (mesh (make-instance 'oc2::B-Rep-Mesh_Incremental-Mesh
+			    (mesh (make-instance 'oc::B-Rep-Mesh_Incremental-Mesh
 						 :the-Shape shape
 						 :the-Lin-Deflection 2.0d-2
 						 :the-Ang-Deflection 1.0d-1
@@ -2462,10 +2462,10 @@
 				    (let ((wires (shape-children face)))
 				      (apply #'append (mapcar #'shape-children wires))))
 				faces)))
-	(let ((exp (make-instance 'oc2::top-exp_explorer
+	(let ((exp (make-instance 'oc::top-exp_explorer
 				  :S shape
-				  :To-Find oc2::+top-abs_edge+
-				  :to-avoid oc2::+top-abs_shape+)))
+				  :To-Find oc::+top-abs_edge+
+				  :to-avoid oc::+top-abs_shape+)))
 	  (loop while (this::more-0 exp)
 		do (let* ((edge (canonicalize-shape (this::current-0 exp)))
 			  (pos (position (topods-shape-hash-code edge)
@@ -2513,13 +2513,13 @@
 (defun scene-add-opencascade-edge (scene group model-matrix color edge face)
   (declare (type krma-essential-scene-mixin scene))
   (declare (type (and atom t) group))
-  (declare (type oc2::topo-ds_edge edge))
-  (declare (type oc2::topo-ds_face face))
+  (declare (type oc::topo-ds_edge edge))
+  (declare (type oc::topo-ds_face face))
   (declare (type (or mat4 null) model-matrix))
   (let* ((hpt (rgn-geo::oc-face-triangulation face))
          (hpolygon (b-rep_tool::polygon-on-triangulation-3
                     edge hpt
-                    (make-instance 'oc2::top-loc_location)))
+                    (make-instance 'oc::top-loc_location)))
          (polygon (this::get-0 hpolygon))
          (pt (this::get-0 hpt))
          (vertices
@@ -2533,12 +2533,12 @@
 		       (setf (slot-value edge 'adhoc-scene-graph::object-id)
 			     (adhoc-scene-graph::new-object-id)))))
     (scene-add-filled-3d-instanced-tube-primitive
-     scene group model-matrix nil 2 color vertices ub32-oid)))
+     scene group model-matrix nil 0.7 color vertices ub32-oid)))
 
 (defun scene-add-diffuse-opencascade-face (scene group model-matrix color material face)
   (declare (type krma-essential-scene-mixin scene))
   (declare (type (and atom t) group))
-  (declare (type oc2::topo-ds_face face))
+  (declare (type oc::topo-ds_face face))
   (declare (type (or mat4 null) model-matrix))
   (declare (type (or standard-material null) material))
   (setq color (canonicalize-color color))
@@ -2562,10 +2562,10 @@
 				    (rm-draw-data-3d-triangle-list-with-normals-draw-list draw-data)
 				    (make-instance (load-time-value (find-class '3d-vertex-with-normal-draw-list))))
 	  (krma::%draw-list-add-diffuse-opencascade-face
-	   draw-list cmd-vector topods-face ub32-oid atom-group model-mtx ub32-color material orientation))))
+	   draw-list cmd-vector handle topods-face ub32-oid atom-group model-mtx ub32-color material orientation))))
 
 (defun %draw-list-add-diffuse-opencascade-face
-    (3d-draw-list cmd-vector topods-face ub32-oid atom-group model-mtx ub32-color material orientation)
+    (3d-draw-list cmd-vector handle topods-face ub32-oid atom-group model-mtx ub32-color material orientation)
   (declare (type 3d-vertex-with-normal-draw-list-mixin 3d-draw-list))
   (declare (type (unsigned-byte 32) ub32-oid ub32-color))
   (let* ((index-array (draw-list-index-array 3d-draw-list))
@@ -2585,7 +2585,7 @@
 	#+NIL
 	(format t "~&Node lower: ~D, node count: ~D~%"
 		node-lower n-nodes)
-	(if (eq (c++-abi::v orientation) #.(c++-abi::v oc2::+top-abs_reversed+))
+	(if (eq (c++-abi::v orientation) #.(c++-abi::v oc::+top-abs_reversed+))
 	    (loop repeat n-nodes
 		  for i from 1
 		  for j from node-lower
@@ -2652,7 +2652,7 @@
 	(let ((cmd (make-standard-draw-indexed-cmd
 		    3d-draw-list
 		    first-index (* 3 n-tris) vtx-offset
-		    atom-group model-mtx
+		    handle atom-group model-mtx
 		    nil *white-texture* nil nil material)))
 	  (vector-push-extend cmd cmd-vector)
 	  cmd)))))
@@ -2660,14 +2660,14 @@
 (in-package :rgn-geo)
 
 (defun make-opencascade-wire (oc-edges)
-  (let ((mw (make-instance 'oc2::b-rep-builder-api_make-wire)))
+  (let ((mw (make-instance 'oc::b-rep-builder-api_make-wire)))
     (loop for edge in oc-edges
 	  do (this::add-1 mw edge)
 	  finally
 	     (return (when (this::is-done-0 mw) (this::wire-0 mw))))))
 
 (defun make-opencascade-edge (oc-curve)
-  (this::edge-0 (make-instance 'oc2::B-Rep-Builder-API_make-edge
+  (this::edge-0 (make-instance 'oc::B-Rep-Builder-API_make-edge
 			       :L (change-wrapper
 				   oc-curve
 				   (load-time-value (find-class 'opencascade::handle<geom_curve>))))))
@@ -2679,8 +2679,8 @@
       (setf (slot-value topods-face 'triangulation)
 	    (let ((tri (b-rep_tool::triangulation-3
 			topods-face
-			(make-instance 'oc2::top-loc_location)
-			#.(c++-abi::v oc2::+poly_mesh-purpose_none+))))
+			(make-instance 'oc::top-loc_location)
+			#.(c++-abi::v oc::+poly_mesh-purpose_none+))))
 	      (poly::compute-normals-1 tri)
 	      tri))))
 
@@ -2706,14 +2706,14 @@
 				(mapcar #'make-opencascade-edge
 					(mapcar #'to-opencascade list))))
 			   (the inner-loops)))
-   (body (let* ((f (this::face-0 (make-instance 'oc2::B-Rep-Builder-API_Make-Face
+   (body (let* ((f (this::face-0 (make-instance 'oc::B-Rep-Builder-API_Make-Face
 					    :W (the oc-outer-loop)
 					    :Only-Plane t)))
-		(mf (make-instance 'oc2::B-Rep-Builder-API_Make-Face :F f)))
+		(mf (make-instance 'oc::B-Rep-Builder-API_Make-Face :F f)))
 	   (loop for w in (the oc-inner-loops)
 		 do (this::add-1 mf w)
 		 finally (return (let ((face (canonicalize-shape (this::face-0 mf))))
-				   (make-instance 'oc2::B-Rep-Mesh_Incremental-Mesh
+				   (make-instance 'oc::B-Rep-Mesh_Incremental-Mesh
 						  :the-Shape face
 						  :the-Lin-Deflection 2.0d-2
 						  :the-Ang-Deflection 1.0d-1
@@ -2729,12 +2729,12 @@
 
   :attributes
   ((body (canonicalize-shape
-	  (this::shape-0 (make-instance 'oc2::B-Rep-Prim-API_Make-Prism
+	  (this::shape-0 (make-instance 'oc::B-Rep-Prim-API_Make-Prism
 					:Copy t
 					:s (the profile body)
 					:Canonize t
 					:v (let ((v (the vector)))
-					     (make-instance 'oc2::gp_vec
+					     (make-instance 'oc::gp_vec
 							    :the-xv (vx v)
 							    :the-yv (vy v)
 							    :the-zv (vz v)))))))))
@@ -2749,7 +2749,7 @@
 	  (c++-abi::array-info new-wrapper) (c++-abi::array-info instance))
     new-wrapper))
 
-(c++::defclass oc2::top-tools_list-of-shape (oc2::n-collection_list<topo-ds_shape>) ())
+(c++::defclass oc::top-tools_list-of-shape (oc::n-collection_list<topo-ds_shape>) ())
 
 (defobject subtraction (solid-mixin entity-mixin)
   :inputs
@@ -2762,22 +2762,22 @@
 				     elt)
 			   value))))
   :attributes
-  ((oc-objects (let ((list (make-instance 'oc2::top-tools_list-of-shape)))
+  ((oc-objects (let ((list (make-instance 'oc::top-tools_list-of-shape)))
 		 (loop for solid in (the objects)
 		       do (this::append-1 list (send solid body))
 		       finally (return list))))
-   (oc-tools (let ((list (make-instance 'oc2::top-tools_list-of-shape)))
+   (oc-tools (let ((list (make-instance 'oc::top-tools_list-of-shape)))
 	       (loop for solid in (the tools)
 		     do (this::append-1 list (send solid body))
 		     finally (return list))))
-   (builder (make-instance 'oc2::b-rep-algo-api_cut))
+   (builder (make-instance 'oc::b-rep-algo-api_cut))
    (body (let ((builder (the builder)))
 	    (this::set-run-parallel-1 builder nil)
 	    (this::set-fuzzy-value-1 builder 2.1d-5)
 	    (this::set-arguments-1 builder (the oc-objects))
 	    (this::set-tools-1 builder (the oc-tools))
-	   (this::build-1 builder (make-instance 'oc2::message_progress-range))
-	   (let ((shape (make-instance 'oc2::topo-ds_shape)))
+	   (this::build-1 builder (make-instance 'oc::message_progress-range))
+	   (let ((shape (make-instance 'oc::topo-ds_shape)))
 	     (canonicalize-shape (c++::= shape (this::shape-0 builder))))))))
 
 
@@ -2806,23 +2806,23 @@
 
   :attributes
   ((origin (v+ (the center-on) (safe-euclid (m* (the rotation-matrix) (vec4 0 0 (- (half (the height))) 1.0d0)))))
-   (oc-normal (make-instance 'oc2::gp_dir
+   (oc-normal (make-instance 'oc::gp_dir
 			     :the-xv (vx (the :bottom-circle normal))
 			     :the-yv (vy (the :bottom-circle normal))
 			     :the-zv (vz (the :bottom-circle normal))))
-   (oc-center (make-instance 'oc2::gp_pnt
+   (oc-center (make-instance 'oc::gp_pnt
 			     :the-xp (vx (the :bottom-circle center))
 			     :the-yp (vy (the :bottom-circle center))
 			     :the-zp (vz (the :bottom-circle center))))
-   (gpvx (make-instance 'oc2::gp_dir
+   (gpvx (make-instance 'oc::gp_dir
 			:the-xv 1.0d0
 			:the-yv 0.0d0
 			:the-zv 0.0d0))
-   (oc-ax2 (make-instance 'oc2::gp_ax-2
+   (oc-ax2 (make-instance 'oc::gp_ax-2
 			  :p (the oc-center)
 			  :n (the oc-normal)
 			  :vx (the gpvx)))
-   (oc-solid (canonicalize-shape (this::shape-0 (make-instance 'oc2::b-rep-prim-api_make-cylinder
+   (oc-solid (canonicalize-shape (this::shape-0 (make-instance 'oc::b-rep-prim-api_make-cylinder
 							       :axes (the oc-ax2)
 							       :h (coerce (the height) 'double-float)
 							       :r (coerce (the radius) 'double-float))))))
@@ -2865,7 +2865,7 @@
   :inputs ((thickness 0.1d0))
   :attributes
   ((oc-solid-2 (canonicalize-shape
-		(this::shape-0 (make-instance 'oc2::b-rep-prim-api_make-cylinder
+		(this::shape-0 (make-instance 'oc::b-rep-prim-api_make-cylinder
 					      :axes (the oc-ax2)
 					      :h (coerce (the height) 'double-float)
 					      :r (coerce (- (the radius) (the thickness)) 'double-float))))))
@@ -4178,17 +4178,17 @@
 		(safe-euclid (m* (the %inv-plane-rotation-matrix) (vec4 (vx p) (vy p) (vz p) 1.0d0)))))))
 
 (defmethod to-opencascade ((self 3d-circle-mixin))
-  (let* ((normal (make-instance 'oc2::gp_dir
+  (let* ((normal (make-instance 'oc::gp_dir
 				:the-xv (vx (the normal))
 				:the-yv (vy (the normal))
 				:the-zv (vz (the normal))))
-	 (center (make-instance 'oc2::gp_pnt
+	 (center (make-instance 'oc::gp_pnt
 				:the-xp (vx (the center))
 				:the-yp (vy (the center))
 				:the-zp (vz (the center))))
-	 (ax2 (make-instance 'oc2::gp_ax-2 :p center :n normal))
-	 (circ (make-instance 'oc2::gp_circ :a2 ax2 :r (the radius))))
-    (this::value-0 (make-instance 'oc2::gc_make-circle
+	 (ax2 (make-instance 'oc::gp_ax-2 :p center :n normal))
+	 (circ (make-instance 'oc::gp_circ :a2 ax2 :r (the radius))))
+    (this::value-0 (make-instance 'oc::gc_make-circle
 				  :the-circ circ))))
   
   
